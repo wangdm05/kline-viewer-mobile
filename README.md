@@ -22,6 +22,8 @@ node scripts/verify-pages-build.mjs dist /kline-viewer-mobile/
 
 首次打开和切换未缓存月份需要联网；已查看的月份缓存在当前浏览器，缓存仍受手机可用空间和系统清理策略影响。CSV 上传在手机本地解析，标注和模板也保存在当前设备浏览器内。
 
+“实时数据面板”支持收起和展开，刷新后保留当前设备浏览器上次的展开状态；浏览器存储不可用时，仍可在当前页面正常切换。
+
 ## 手机查看与打包
 
 运行 `npm run package:mobile`，生成 `releases/kline-viewer-mobile-v1.4.zip`。包内包含静态应用、全部内置数据、Mac/Windows 启动文件和手机访问二维码。运行包不需要安装项目依赖；启动需要 Node.js 18+，Mac 也支持使用已有的 Python 3。

@@ -35,6 +35,10 @@ export default function App() {
   const [drawMode, setDrawMode] = useState<"select" | "trend" | "horiz" | "rect">("select");
   const [drawColor, setDrawColor] = useState("#111827");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [realtimePanelOpen, setRealtimePanelOpen] = useState(() => {
+    try { return localStorage.getItem("kline-realtime-panel-open") !== "false"; }
+    catch { return true; }
+  });
 
   const [builtinManifest, setBuiltinManifest] = useState<BuiltinManifest | null>(null);
   const [builtinMonth, setBuiltinMonth] = useState("");
@@ -49,6 +53,11 @@ export default function App() {
     setHtmlTheme(theme);
     localStorage.setItem("kline-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    try { localStorage.setItem("kline-realtime-panel-open", String(realtimePanelOpen)); }
+    catch { /* The panel remains usable when browser storage is unavailable. */ }
+  }, [realtimePanelOpen]);
 
   const tradingDays = useMemo(() => tradingDayOrder(data), [data]);
 
@@ -432,9 +441,22 @@ export default function App() {
             ) : null}
           </div>
           <div className="min-w-0 rounded-3xl border border-ink-200/60 bg-white/70 p-5 shadow-lg backdrop-blur dark:border-ink-700 dark:bg-ink-800/80">
-            <h2 className="text-sm uppercase tracking-[0.25em] text-ink-500 dark:text-mist-200">
-              实时数据面板
-            </h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-sm uppercase tracking-[0.25em] text-ink-500 dark:text-mist-200">
+                实时数据面板
+              </h2>
+              <button
+                type="button"
+                aria-label={`${realtimePanelOpen ? "收起" : "展开"}实时数据面板`}
+                aria-expanded={realtimePanelOpen}
+                aria-controls="realtime-data-content"
+                className="min-h-9 shrink-0 rounded-full border border-ink-200 px-3 py-2 text-xs font-semibold text-ink-600 dark:border-ink-700 dark:text-mist-200"
+                onClick={() => setRealtimePanelOpen(open => !open)}
+              >
+                {realtimePanelOpen ? "收起" : "展开"}
+              </button>
+            </div>
+            <div id="realtime-data-content" hidden={!realtimePanelOpen}>
             {panelRow ? (
               <div className="mt-4 space-y-3 text-sm">
                 <div className="rounded-2xl border border-ink-200/60 bg-white px-4 py-3 shadow-sm dark:border-ink-700 dark:bg-ink-900">
@@ -488,6 +510,7 @@ export default function App() {
             ) : (
               <p className="mt-4 text-sm text-ink-500 dark:text-mist-200">等待数据载入…</p>
             )}
+            </div>
           </div>
 
           <div className="min-w-0 rounded-3xl border border-ink-200/60 bg-white/70 p-5 shadow-lg backdrop-blur dark:border-ink-700 dark:bg-ink-800/80">
