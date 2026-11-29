@@ -38,13 +38,16 @@ jobs:
           $files = Get-ChildItem releases/windows/*.exe
           $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content releases/windows/SHA256SUMS.txt -Encoding utf8
           Copy-Item desktop/WINDOWS使用说明.txt releases/windows/WINDOWS使用说明.txt
+      - name: Package files for forwarding
+        run: python scripts/package-windows.py releases/windows
       - name: Upload Windows downloads
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: KlineViewer-Windows-x64
           path: |
-            releases/windows/*.exe
+            releases/windows/*.zip
+            releases/windows/*.zip.sha256
             releases/windows/SHA256SUMS.txt
             releases/windows/WINDOWS使用说明.txt
             releases/windows/windows-app-preview.png

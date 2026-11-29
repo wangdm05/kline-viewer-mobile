@@ -10,6 +10,8 @@ Windows 10/11 x64 提供安装版（`Setup.exe`）和免安装版（`Portable.ex
 
 桌面版使用随软件分发的资源，不通过 GitHub Pages 加载界面和数据。升级软件保留本机用户资料；两种发行形式共用同一用户资料。当前发行文件未使用商业代码签名证书。
 
+工作流分别生成安装版和免安装版 ZIP，包含对应 EXE、使用说明和 SHA-256 校验值，可以直接转发。已有 EXE 时，也可运行 `python3 scripts/package-windows.py releases/windows` 生成并逐一校验两个压缩包。
+
 ## GitHub Pages 自动发布
 
 专用仓库：<https://github.com/wangdm05/kline-viewer-mobile>。
