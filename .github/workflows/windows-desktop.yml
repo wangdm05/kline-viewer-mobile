@@ -1,0 +1,63 @@
+name: Build Windows desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['windows-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Test chart utilities and desktop resource paths
+        run: node --test src/utils/*.test.ts desktop/*.test.cjs
+      - name: Build installer and portable app
+        run: npm run build:windows
+      - name: Run the packaged Windows app offline
+        env:
+          KLINE_DESKTOP_EXECUTABLE: ${{ github.workspace }}/releases/windows/win-unpacked/KlineViewer.exe
+        run: npm run test:desktop
+      - name: Add checksums and instructions
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem releases/windows/*.exe
+          $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content releases/windows/SHA256SUMS.txt -Encoding utf8
+          Copy-Item desktop/WINDOWS使用说明.txt releases/windows/WINDOWS使用说明.txt
+      - name: Upload Windows downloads
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: KlineViewer-Windows-x64
+          path: |
+            releases/windows/*.exe
+            releases/windows/SHA256SUMS.txt
+            releases/windows/WINDOWS使用说明.txt
+            releases/windows/windows-app-preview.png
+            releases/windows/windows-smoke-result.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-diagnostics
+          path: |
+            releases/windows/*.yml
+            releases/windows/*.png
+            releases/windows/*.json
+          if-no-files-found: ignore

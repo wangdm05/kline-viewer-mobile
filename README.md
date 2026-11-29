@@ -2,6 +2,14 @@
 
 运行 `npm install`、`npm run dev` 后打开开发服务器地址；`npm run build` 生成可部署的 `dist`。
 
+## Windows 桌面版
+
+Windows 10/11 x64 提供安装版（`Setup.exe`）和免安装版（`Portable.exe`），均包含运行环境及全部历史数据，无需另外安装 Node.js 或启动网页服务器。CSV 在本机解析，标注和界面状态保存在当前 Windows 用户目录；桌面版与网页版的标注独立保存。
+
+开发时运行 `npm run desktop`。在 Windows 上运行 `npm run build:windows`，生成的文件位于 `releases/windows`。GitHub Actions 的 **Build Windows desktop** 可手动启动，也可由 `windows-v*` 标签触发。工作流会启动已打包的 Windows 程序，在离线状态验证行情加载、CSV 导入、矩形标注重启保留及面板折叠状态，再提供安装文件和校验值。
+
+桌面版使用随软件分发的资源，不通过 GitHub Pages 加载界面和数据。升级软件保留本机用户资料；两种发行形式共用同一用户资料。当前发行文件未使用商业代码签名证书。
+
 ## GitHub Pages 自动发布
 
 专用仓库：<https://github.com/wangdm05/kline-viewer-mobile>。

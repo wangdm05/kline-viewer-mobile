@@ -1,0 +1,32 @@
+appId: io.github.wangdm05.klineviewer
+productName: K线查看器
+asar: true
+npmRebuild: false
+directories:
+  output: releases/windows
+files:
+  - desktop/main.cjs
+  - desktop/resource-path.cjs
+  - dist-desktop/**/*
+  - package.json
+  - '!node_modules/**/*'
+win:
+  executableName: KlineViewer
+  signExecutable: false
+  icon: public/icons/icon-512.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: K线查看器
+  deleteAppDataOnUninstall: false
+  artifactName: KlineViewer-${version}-Windows-${arch}-Setup.${ext}
+portable:
+  artifactName: KlineViewer-${version}-Windows-${arch}-Portable.${ext}

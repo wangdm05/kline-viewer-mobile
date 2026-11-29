@@ -214,7 +214,7 @@ export default function App() {
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-sm uppercase tracking-[0.25em] text-ink-500 dark:text-mist-200">
-            K线查看器 v1.4
+            K线查看器 v{__APP_VERSION__}
           </p>
           <h1 className="text-3xl font-display font-semibold"><span className="hidden sm:inline">本地 CSV 期货 / 股票 1分钟 K线可视化</span><span className="sm:hidden">OI 行情与图表打标</span></h1>
           <p className="desktop-only mt-2 hidden text-sm text-ink-500 dark:text-mist-200 sm:block">
